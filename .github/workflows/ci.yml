@@ -27,43 +27,25 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
 
   test:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --locked
 
+  # Intel runners have shorter queues and can target both architectures.
   build:
-    runs-on: macos-15
-    strategy:
-      matrix:
-        arch: [aarch64, x86_64]
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.arch }}-apple-darwin && rustup default stable
+      - run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin && rustup default stable
       - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.arch }}
-      - run: cargo build --release --locked --target ${{ matrix.arch }}-apple-darwin
-      - uses: actions/upload-artifact@v4
-        with:
-          name: binary-${{ matrix.arch }}
-          path: target/${{ matrix.arch }}-apple-darwin/release/blurscape
-          retention-days: 1
-
-  package:
-    needs: build
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: binary-*
-      - run: |
+      - run: cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+      - name: Package
+        run: |
           mkdir -p dist/blurscape/locale/ja/LC_MESSAGES
-          lipo -create -output dist/blurscape/blurscape binary-*/blurscape
-          chmod 755 dist/blurscape/blurscape
+          lipo -create -output dist/blurscape/blurscape target/{aarch64,x86_64}-apple-darwin/release/blurscape
           codesign --force --sign - dist/blurscape/blurscape
           command -v msgfmt || brew install gettext
           msgfmt locale/ja.po -o dist/blurscape/locale/ja/LC_MESSAGES/blurscape.mo
@@ -76,7 +58,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [lint, test, package]
+    needs: [lint, test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write

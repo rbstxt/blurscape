@@ -12,10 +12,7 @@ const INKSCAPE: &str = "http://www.inkscape.org/namespaces/inkscape";
 const SODIPODI: &str = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd";
 
 pub fn parse(text: &str) -> Result<Document<'_>, roxmltree::Error> {
-    Document::parse_with_options(
-        text,
-        ParsingOptions { allow_dtd: true, ..Default::default() },
-    )
+    Document::parse_with_options(text, ParsingOptions { allow_dtd: true, ..Default::default() })
 }
 
 /// Selected objects sharing a parent. They are blurred as one image so the
@@ -46,7 +43,8 @@ pub fn groups<'a, 'i>(doc: &'a Document<'i>, ids: &HashSet<String>) -> Vec<Group
 
 fn splice(text: &str, mut edits: Vec<(Range<usize>, String)>) -> String {
     edits.sort_by_key(|(r, _)| r.start);
-    let mut out = String::with_capacity(text.len() + edits.iter().map(|e| e.1.len()).sum::<usize>());
+    let mut out =
+        String::with_capacity(text.len() + edits.iter().map(|e| e.1.len()).sum::<usize>());
     let mut at = 0;
     for (range, with) in edits {
         out.push_str(&text[at..range.start]);
@@ -63,7 +61,8 @@ fn references<'a>(doc: &'a Document) -> HashSet<&'a str> {
     let mut scan = |v: &'a str| {
         if !v.starts_with("data:") {
             for part in v.split('#').skip(1) {
-                let end = part.find([')', '"', '\'', ' ', ';', ',', '{', '\n']).unwrap_or(part.len());
+                let end =
+                    part.find([')', '"', '\'', ' ', ';', ',', '{', '\n']).unwrap_or(part.len());
                 found.insert(&part[..end]);
             }
         }
@@ -84,8 +83,7 @@ pub fn render_document(text: &str, doc: &Document, groups: &[Group]) -> String {
     let selected: HashSet<_> = groups.iter().flat_map(|g| &g.nodes).map(|n| n.id()).collect();
     for n in doc.descendants().filter(|n| n.has_tag_name((SVG, "image"))) {
         let needed = n.ancestors().any(|a| {
-            selected.contains(&a.id())
-                || a.attribute("id").is_some_and(|id| refs.contains(id))
+            selected.contains(&a.id()) || a.attribute("id").is_some_and(|id| refs.contains(id))
         });
         if !needed {
             edits.push((n.range(), String::new()));
@@ -163,10 +161,7 @@ pub fn result_document(text: &str, groups: &[Group], images: &[Placed]) -> Strin
 }
 
 fn escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('"', "&quot;")
-        .replace('\n', "&#10;")
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;").replace('\n', "&#10;")
 }
 
 /// Page pixels to root user units: user = (px - origin) / scale.
@@ -192,20 +187,21 @@ impl PageMap {
         let mut origin = [0.0; 2];
         let par = root.attribute("preserveAspectRatio").unwrap_or("xMidYMid");
         if !par.contains("none") {
-            let s = if par.contains("slice") { scale[0].max(scale[1]) } else { scale[0].min(scale[1]) };
+            let s =
+                if par.contains("slice") { scale[0].max(scale[1]) } else { scale[0].min(scale[1]) };
             let align = |min, max| {
-                if par.contains(min) { 0.0 } else if par.contains(max) { 1.0 } else { 0.5 }
+                if par.contains(min) {
+                    0.0
+                } else if par.contains(max) {
+                    1.0
+                } else {
+                    0.5
+                }
             };
-            origin = [
-                (w - vw * s) * align("xMin", "xMax"),
-                (h - vh * s) * align("YMin", "YMax"),
-            ];
+            origin = [(w - vw * s) * align("xMin", "xMax"), (h - vh * s) * align("YMin", "YMax")];
             scale = [s, s];
         }
-        PageMap {
-            scale,
-            origin: [origin[0] - vx * scale[0], origin[1] - vy * scale[1]],
-        }
+        PageMap { scale, origin: [origin[0] - vx * scale[0], origin[1] - vy * scale[1]] }
     }
 
     pub fn rect(&self, px: [f64; 4]) -> [f64; 4] {
@@ -272,10 +268,8 @@ fn parse_transform(s: &str) -> Matrix {
     let mut out = IDENTITY;
     for part in s.split(')') {
         let Some((name, args)) = part.split_once('(') else { continue };
-        let v: Vec<f64> = args
-            .split([' ', ',', '\t', '\n'])
-            .filter_map(|v| v.parse().ok())
-            .collect();
+        let v: Vec<f64> =
+            args.split([' ', ',', '\t', '\n']).filter_map(|v| v.parse().ok()).collect();
         let at = |i: usize, d: f64| v.get(i).copied().unwrap_or(d);
         let m = match name.trim_matches([' ', ',', '\t', '\n']) {
             "matrix" if v.len() == 6 => [v[0], v[1], v[2], v[3], v[4], v[5]],
@@ -331,7 +325,10 @@ mod tests {
         let new = parse(&out).unwrap();
         let img = new.descendants().find(|n| n.attribute("id") == Some("a")).unwrap();
         assert!(img.has_tag_name((SVG, "image")));
-        assert_eq!(parse_transform(img.attribute("transform").unwrap()), [0.5, 0.0, 0.0, 0.5, -5.0, -10.0]);
+        assert_eq!(
+            parse_transform(img.attribute("transform").unwrap()),
+            [0.5, 0.0, 0.0, 0.5, -5.0, -10.0]
+        );
         assert!(out.contains("<!-- keep é -->") && out.contains("data:x"));
     }
 
@@ -343,7 +340,10 @@ mod tests {
             assert!((got - want).abs() < 1e-9);
         }
         let doc = parse(r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="10 10 50 50"/>"#).unwrap();
-        assert_eq!(PageMap::new(doc.root_element()).rect([50.0, 0.0, 20.0, 20.0]), [10.0, 10.0, 10.0, 10.0]);
+        assert_eq!(
+            PageMap::new(doc.root_element()).rect([50.0, 0.0, 20.0, 20.0]),
+            [10.0, 10.0, 10.0, 10.0]
+        );
     }
 
     #[test]

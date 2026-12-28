@@ -116,9 +116,7 @@ impl Failure {
     fn message(&self, ja: bool) -> String {
         match (self, ja) {
             (Failure::NoSelection, false) => "Select at least one object to blur.".into(),
-            (Failure::NoSelection, true) => {
-                "ぼかすオブジェクトを1つ以上選択してください。".into()
-            }
+            (Failure::NoSelection, true) => "ぼかすオブジェクトを1つ以上選択してください。".into(),
             (Failure::Empty, false) => "The selection has zero size.".into(),
             (Failure::Empty, true) => "選択範囲のサイズがゼロです。".into(),
             (Failure::TooLarge(w, h), false) => {
@@ -160,7 +158,9 @@ impl Timer {
 
 fn decode_png(data: &[u8]) -> Result<Image, png::DecodingError> {
     let mut decoder = png::Decoder::new(std::io::Cursor::new(data));
-    decoder.set_transformations(png::Transformations::normalize_to_color8() | png::Transformations::ALPHA);
+    decoder.set_transformations(
+        png::Transformations::normalize_to_color8() | png::Transformations::ALPHA,
+    );
     let mut reader = decoder.read_info()?;
     let mut buf = vec![0; reader.output_buffer_size().ok_or(png::DecodingError::LimitsExceeded)?];
     let info = reader.next_frame(&mut buf)?;

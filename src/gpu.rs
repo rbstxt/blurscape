@@ -21,13 +21,44 @@ pub enum Pattern {
 /// Lengths are in pixels, angles in degrees, centers are 0..1 of the object.
 #[derive(Clone, Debug)]
 pub enum Blur {
-    Gaussian { sigma: f64 },
-    Streak { length: f64, angle: f64, arms: u32, smooth: bool },
-    Zoom { strength: f64, samples: u32, center: [f64; 2], smooth: bool },
-    Spin { angle: f64, samples: u32, center: [f64; 2], smooth: bool },
-    Field { pattern: Pattern, length: f64, angle: f64, samples: u32, center: [f64; 2], smooth: bool },
-    Lens { diameter: f64, softness: f64 },
-    Bokeh { diameter: f64, blades: u32, highlights: f64 },
+    Gaussian {
+        sigma: f64,
+    },
+    Streak {
+        length: f64,
+        angle: f64,
+        arms: u32,
+        smooth: bool,
+    },
+    Zoom {
+        strength: f64,
+        samples: u32,
+        center: [f64; 2],
+        smooth: bool,
+    },
+    Spin {
+        angle: f64,
+        samples: u32,
+        center: [f64; 2],
+        smooth: bool,
+    },
+    Field {
+        pattern: Pattern,
+        length: f64,
+        angle: f64,
+        samples: u32,
+        center: [f64; 2],
+        smooth: bool,
+    },
+    Lens {
+        diameter: f64,
+        softness: f64,
+    },
+    Bokeh {
+        diameter: f64,
+        blades: u32,
+        highlights: f64,
+    },
 }
 
 /// Straight-alpha RGBA8 image. `x`/`y` locate its corner relative to the
@@ -275,7 +306,8 @@ impl Recorder<'_> {
         rest: &[wgpu::BindGroupEntry],
     ) {
         let row = size[0] as u64 * taps.max(1);
-        let band = ((SUBMIT_BUDGET / row.max(1)).max(8) as u32 / 8 * 8).min(size[1].div_ceil(8) * 8);
+        let band =
+            ((SUBMIT_BUDGET / row.max(1)).max(8) as u32 / 8 * 8).min(size[1].div_ceil(8) * 8);
         let mut y0 = 0;
         while y0 < size[1] {
             let rows = band.min(size[1] - y0);
@@ -304,19 +336,17 @@ fn view(t: &wgpu::Texture) -> wgpu::TextureView {
 impl Gpu {
     pub fn new() -> Result<Self, Error> {
         let err = |e: &dyn std::fmt::Display| Error::Gpu(e.to_string());
-        let instance =
-            wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
             power_preference: wgpu::PowerPreference::HighPerformance,
             ..Default::default()
         }))
         .map_err(|e| err(&e))?;
-        let (device, queue) =
-            pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-                required_limits: adapter.limits(),
-                ..Default::default()
-            }))
-            .map_err(|e| err(&e))?;
+        let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+            required_limits: adapter.limits(),
+            ..Default::default()
+        }))
+        .map_err(|e| err(&e))?;
         let blur_module = device.create_shader_module(wgpu::include_wgsl!("blur.wgsl"));
         let fft_module = device.create_shader_module(wgpu::include_wgsl!("fft.wgsl"));
         let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
@@ -588,8 +618,7 @@ impl Gpu {
         self.device
             .poll(wgpu::PollType::wait_indefinitely())
             .map_err(|e| Error::Gpu(e.to_string()))?;
-        let data =
-            slice.get_mapped_range().map_err(|e| Error::Gpu(e.to_string()))?.to_vec();
+        let data = slice.get_mapped_range().map_err(|e| Error::Gpu(e.to_string()))?.to_vec();
         Ok(Image { w, h, x: img.x - pad.l as i32, y: img.y - pad.t as i32, data })
     }
 
@@ -653,37 +682,33 @@ impl Gpu {
         let cost = count as u64 * 8;
 
         // Transforms `x` in place, using `y` as scratch.
-        let transform =
-            |rec: &mut Recorder, x: &mut wgpu::Buffer, y: &mut wgpu::Buffer, sign: f32| {
-                for axis in 0..2 {
-                    let n = dims[axis];
-                    let lines = dims[1 - axis];
-                    let mut ns = 1;
-                    while ns < n {
-                        let radix = if n / ns >= 4 { 4 } else { 2 };
-                        let u = self.uniform(&FftParams {
-                            n,
-                            ns,
-                            axis: axis as u32,
-                            radix,
-                            sign,
-                            ..base
-                        });
-                        rec.dispatch(
-                            &fft,
-                            &[
-                                entry(0, u.as_entire_binding()),
-                                entry(1, x.as_entire_binding()),
-                                entry(2, y.as_entire_binding()),
-                            ],
-                            [(n / radix).div_ceil(8), lines.div_ceil(8)],
-                            cost,
-                        );
-                        std::mem::swap(x, y);
-                        ns *= radix;
-                    }
+        let transform = |rec: &mut Recorder,
+                         x: &mut wgpu::Buffer,
+                         y: &mut wgpu::Buffer,
+                         sign: f32| {
+            for axis in 0..2 {
+                let n = dims[axis];
+                let lines = dims[1 - axis];
+                let mut ns = 1;
+                while ns < n {
+                    let radix = if n / ns >= 4 { 4 } else { 2 };
+                    let u =
+                        self.uniform(&FftParams { n, ns, axis: axis as u32, radix, sign, ..base });
+                    rec.dispatch(
+                        &fft,
+                        &[
+                            entry(0, u.as_entire_binding()),
+                            entry(1, x.as_entire_binding()),
+                            entry(2, y.as_entire_binding()),
+                        ],
+                        [(n / radix).div_ceil(8), lines.div_ceil(8)],
+                        cost,
+                    );
+                    std::mem::swap(x, y);
+                    ns *= radix;
                 }
-            };
+            }
+        };
         transform(rec, &mut spectrum, &mut b, -1.0);
 
         let mut y = 0;
@@ -785,7 +810,12 @@ mod tests {
     fn all_modes() -> Vec<(&'static str, Blur)> {
         let center = [0.5, 0.5];
         let field = |pattern| Blur::Field {
-            pattern, length: 40.0, angle: 10.0, samples: 50, center, smooth: true,
+            pattern,
+            length: 40.0,
+            angle: 10.0,
+            samples: 50,
+            center,
+            smooth: true,
         };
         vec![
             ("gaussian-small", Blur::Gaussian { sigma: 5.0 }),

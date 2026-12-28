@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: blurscape 1.0\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Bokeh Blur"
+msgstr "ボケぼかし"
+
+msgid "Blur"
+msgstr "ぼかし"
+
+msgid "Aperture size (doc. units)"
+msgstr "絞り径 (ドキュメント単位)"
+
+msgid "Aperture blades (0 = round)"
+msgstr "絞り羽根 (0 = 円形)"
+
+msgid "Highlight boost (%)"
+msgstr "ハイライト強調 (%)"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Raster quality (DPI):"
+msgstr "ラスター品質 (DPI):"
+
+msgid "96 (draft)"
+msgstr "96 (下書き)"
+
+msgid "150"
+msgstr "150"
+
+msgid "192 (default)"
+msgstr "192 (標準)"
+
+msgid "300 (fine)"
+msgstr "300 (高画質)"
+
+msgid "Dithering (anti-banding)"
+msgstr "ディザリング (バンディング防止)"
+
+msgid "Language:"
+msgstr "言語:"
+
+msgid "System default"
+msgstr "システム既定"
+
+msgid "English"
+msgstr "英語"
+
+msgid "Japanese"
+msgstr "日本語"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Renders the selection to a transparent PNG, applies an aperture bokeh blur (shaped highlights), then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、ボケ味ぼかし(整形ハイライト)を適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with an aperture-bokeh raster image"
+msgstr "選択範囲をボケ味ラスター画像に置換"
+
+msgid "Cross Blur"
+msgstr "クロスぼかし"
+
+msgid "Length (doc. units)"
+msgstr "長さ (ドキュメント単位)"
+
+msgid "Angle (deg)"
+msgstr "角度 (度)"
+
+msgid "Streak axes (2 = cross, 4 = star)"
+msgstr "条数 (2 = 十字、4 = 星形)"
+
+msgid "Falloff:"
+msgstr "減衰:"
+
+msgid "Smooth"
+msgstr "滑らか"
+
+msgid "Linear"
+msgstr "リニア"
+
+msgid "Renders the selection to a transparent PNG, applies averaged motion blurs fanning out (cross/star streaks), then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、放射状モーションぼかし(クロス/スター条痕)を適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a cross/star-blurred raster image"
+msgstr "選択範囲をクロス/スターぼかしラスター画像に置換"
+
+msgid "Directional Blur"
+msgstr "方向ぼかし"
+
+msgid "Angle (deg, 0 = horizontal)"
+msgstr "角度 (度、0 = 水平)"
+
+msgid "Renders the selection to a transparent PNG, applies a directional (motion) blur, then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、方向(モーション)ぼかしを適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a directionally blurred raster image"
+msgstr "選択範囲を方向ぼかしラスター画像に置換"
+
+msgid "Gaussian Blur"
+msgstr "ガウスぼかし"
+
+msgid "Radius (doc. units)"
+msgstr "半径 (ドキュメント単位)"
+
+msgid "Renders the selection to a transparent PNG, applies a Gaussian blur, then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、ガウスぼかしを適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a Gaussian-blurred raster image"
+msgstr "選択範囲をガウスぼかしラスター画像に置換"
+
+msgid "Lens Blur"
+msgstr "レンズぼかし"
+
+msgid "Disk diameter (doc. units)"
+msgstr "ぼけ径 (ドキュメント単位)"
+
+msgid "Edge softness (%)"
+msgstr "縁の柔らかさ (%)"
+
+msgid "Renders the selection to a transparent PNG, applies a photographic defocus blur (soft-edged disk), then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、写真デフォーカスぼかし(柔縁ディスク)を適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a defocused (lens) raster image"
+msgstr "選択範囲をデフォーカス(レンズ)ラスター画像に置換"
+
+msgid "Spin Blur"
+msgstr "回転ぼかし"
+
+msgid "Sweep (deg)"
+msgstr "回転角 (度)"
+
+msgid "Samples (more = smoother)"
+msgstr "サンプル数 (多いほど滑らか)"
+
+msgid "Center X (%)"
+msgstr "中心 X (%)"
+
+msgid "Center Y (%)"
+msgstr "中心 Y (%)"
+
+msgid "Renders the selection to a transparent PNG, applies a radial spin blur, then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、放射スピンぼかしを適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a spin-blurred raster image"
+msgstr "選択範囲を回転ぼかしラスター画像に置換"
+
+msgid "Vector Blur"
+msgstr "ベクターぼかし"
+
+msgid "Field pattern:"
+msgstr "ベクトル場:"
+
+msgid "Uniform"
+msgstr "均一"
+
+msgid "Radial"
+msgstr "放射"
+
+msgid "Tangential"
+msgstr "接線"
+
+msgid "Swirl"
+msgstr "渦巻"
+
+msgid "Wave"
+msgstr "ウェーブ"
+
+msgid "Angle (deg, uniform/wave)"
+msgstr "角度 (度、均一/ウェーブ用)"
+
+msgid "Renders the selection to a transparent PNG, blurs along a vector field (uniform, radial, tangential, swirl, wave), then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、ベクトル場(均一・放射・接線・渦巻・ウェーブ)に沿うぼかしを適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a vector-field-blurred raster image"
+msgstr "選択範囲をベクターぼかしラスター画像に置換"
+
+msgid "Zoom Blur"
+msgstr "拡大ぼかし"
+
+msgid "Strength (%)"
+msgstr "強さ (%)"
+
+msgid "Renders the selection to a transparent PNG, applies a radial zoom blur, then replaces the selection with the result. The original objects are deleted."
+msgstr "選択範囲を透過PNGにレンダーし、放射ズームぼかしを適用して置換します。元オブジェクトは削除されます。"
+
+msgid "Replace the selection with a zoom-blurred raster image"
+msgstr "選択範囲を拡大ぼかしラスター画像に置換"

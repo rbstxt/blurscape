@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: blurscape 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Bokeh Blur"
+msgstr ""
+
+msgid "Blur"
+msgstr ""
+
+msgid "Aperture size (doc. units)"
+msgstr ""
+
+msgid "Aperture blades (0 = round)"
+msgstr ""
+
+msgid "Highlight boost (%)"
+msgstr ""
+
+msgid "Output"
+msgstr ""
+
+msgid "Raster quality (DPI):"
+msgstr ""
+
+msgid "96 (draft)"
+msgstr ""
+
+msgid "150"
+msgstr ""
+
+msgid "192 (default)"
+msgstr ""
+
+msgid "300 (fine)"
+msgstr ""
+
+msgid "Dithering (anti-banding)"
+msgstr ""
+
+msgid "Language:"
+msgstr ""
+
+msgid "System default"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Japanese"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies an aperture bokeh blur (shaped highlights), then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with an aperture-bokeh raster image"
+msgstr ""
+
+msgid "Cross Blur"
+msgstr ""
+
+msgid "Length (doc. units)"
+msgstr ""
+
+msgid "Angle (deg)"
+msgstr ""
+
+msgid "Streak axes (2 = cross, 4 = star)"
+msgstr ""
+
+msgid "Falloff:"
+msgstr ""
+
+msgid "Smooth"
+msgstr ""
+
+msgid "Linear"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies averaged motion blurs fanning out (cross/star streaks), then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a cross/star-blurred raster image"
+msgstr ""
+
+msgid "Directional Blur"
+msgstr ""
+
+msgid "Angle (deg, 0 = horizontal)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies a directional (motion) blur, then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a directionally blurred raster image"
+msgstr ""
+
+msgid "Gaussian Blur"
+msgstr ""
+
+msgid "Radius (doc. units)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies a Gaussian blur, then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a Gaussian-blurred raster image"
+msgstr ""
+
+msgid "Lens Blur"
+msgstr ""
+
+msgid "Disk diameter (doc. units)"
+msgstr ""
+
+msgid "Edge softness (%)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies a photographic defocus blur (soft-edged disk), then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a defocused (lens) raster image"
+msgstr ""
+
+msgid "Spin Blur"
+msgstr ""
+
+msgid "Sweep (deg)"
+msgstr ""
+
+msgid "Samples (more = smoother)"
+msgstr ""
+
+msgid "Center X (%)"
+msgstr ""
+
+msgid "Center Y (%)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies a radial spin blur, then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a spin-blurred raster image"
+msgstr ""
+
+msgid "Vector Blur"
+msgstr ""
+
+msgid "Field pattern:"
+msgstr ""
+
+msgid "Uniform"
+msgstr ""
+
+msgid "Radial"
+msgstr ""
+
+msgid "Tangential"
+msgstr ""
+
+msgid "Swirl"
+msgstr ""
+
+msgid "Wave"
+msgstr ""
+
+msgid "Angle (deg, uniform/wave)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, blurs along a vector field (uniform, radial, tangential, swirl, wave), then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a vector-field-blurred raster image"
+msgstr ""
+
+msgid "Zoom Blur"
+msgstr ""
+
+msgid "Strength (%)"
+msgstr ""
+
+msgid "Renders the selection to a transparent PNG, applies a radial zoom blur, then replaces the selection with the result. The original objects are deleted."
+msgstr ""
+
+msgid "Replace the selection with a zoom-blurred raster image"
+msgstr ""
+

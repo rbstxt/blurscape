@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension" translationdomain="blurscape">
+  <name>Vector Blur</name>
+  <id>org.blurscape.vector</id>
+
+  <param name="mode" type="string" gui-hidden="true">vector</param>
+  <param name="tab" type="notebook">
+    <page name="blur" gui-text="Blur">
+      <param name="pattern" type="optiongroup" appearance="combo" gui-text="Field pattern:">
+        <option value="uniform">Uniform</option>
+        <option value="radial">Radial</option>
+        <option value="tangential">Tangential</option>
+        <option value="swirl">Swirl</option>
+        <option value="wave">Wave</option>
+      </param>
+      <param name="length" type="float" min="0" max="500" gui-text="Length (doc. units)">20.0</param>
+      <param name="angle" type="float" min="-360" max="360" gui-text="Angle (deg, uniform/wave)">0.0</param>
+      <param name="samples" type="int" min="2" max="500" gui-text="Samples (more = smoother)">50</param>
+      <param name="centerx" type="float" min="0" max="100" gui-text="Center X (%)">50.0</param>
+      <param name="centery" type="float" min="0" max="100" gui-text="Center Y (%)">50.0</param>
+      <param name="profile" type="optiongroup" appearance="combo" gui-text="Falloff:">
+        <option value="smooth">Smooth</option>
+        <option value="linear">Linear</option>
+      </param>
+    </page>
+    <page name="output" gui-text="Output">
+      <param name="dpi" type="optiongroup" appearance="radio" gui-text="Raster quality (DPI):">
+        <option value="96">96 (draft)</option>
+        <option value="150">150</option>
+        <option value="192">192 (default)</option>
+        <option value="300">300 (fine)</option>
+      </param>
+      <param name="dither" type="float" min="0" max="3" gui-text="Dithering (anti-banding)">0.5</param>
+      <param name="lang" type="optiongroup" appearance="combo" gui-text="Language:">
+        <option value="auto">System default</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+      </param>
+    </page>
+    <page name="help" gui-text="Help">
+      <label>Renders the selection to a transparent PNG, blurs along a vector field (uniform, radial, tangential, swirl, wave), then replaces the selection with the result. The original objects are deleted.</label>
+    </page>
+  </param>
+
+  <effect needs-live-preview="true">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Blurscape"/>
+    </effects-menu>
+    <menu-tip>Replace the selection with a vector-field-blurred raster image</menu-tip>
+  </effect>
+
+  <script>
+    <command location="inx">blurscape</command>
+  </script>
+</inkscape-extension>

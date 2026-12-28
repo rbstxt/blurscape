@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension" translationdomain="blurscape">
+  <name>Bokeh Blur</name>
+  <id>org.blurscape.bokeh</id>
+
+  <param name="mode" type="string" gui-hidden="true">bokeh</param>
+  <param name="tab" type="notebook">
+    <page name="blur" gui-text="Blur">
+      <param name="diameter" type="float" min="0" max="300" gui-text="Aperture size (doc. units)">30.0</param>
+      <param name="blades" type="int" min="0" max="9" gui-text="Aperture blades (0 = round)">0</param>
+      <param name="highlights" type="float" min="0" max="200" gui-text="Highlight boost (%)">80.0</param>
+    </page>
+    <page name="output" gui-text="Output">
+      <param name="dpi" type="optiongroup" appearance="radio" gui-text="Raster quality (DPI):">
+        <option value="96">96 (draft)</option>
+        <option value="150">150</option>
+        <option value="192">192 (default)</option>
+        <option value="300">300 (fine)</option>
+      </param>
+      <param name="dither" type="float" min="0" max="3" gui-text="Dithering (anti-banding)">0.5</param>
+      <param name="lang" type="optiongroup" appearance="combo" gui-text="Language:">
+        <option value="auto">System default</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+      </param>
+    </page>
+    <page name="help" gui-text="Help">
+      <label>Renders the selection to a transparent PNG, applies an aperture bokeh blur (shaped highlights), then replaces the selection with the result. The original objects are deleted.</label>
+    </page>
+  </param>
+
+  <effect needs-live-preview="true">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Blurscape"/>
+    </effects-menu>
+    <menu-tip>Replace the selection with an aperture-bokeh raster image</menu-tip>
+  </effect>
+
+  <script>
+    <command location="inx">blurscape</command>
+  </script>
+</inkscape-extension>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension" translationdomain="blurscape">
+  <name>Directional Blur</name>
+  <id>org.blurscape.directional</id>
+
+  <param name="mode" type="string" gui-hidden="true">motion</param>
+  <param name="tab" type="notebook">
+    <page name="blur" gui-text="Blur">
+      <param name="length" type="float" min="0" max="500" gui-text="Length (doc. units)">20.0</param>
+      <param name="angle" type="float" min="-360" max="360" gui-text="Angle (deg, 0 = horizontal)">0.0</param>
+      <param name="profile" type="optiongroup" appearance="combo" gui-text="Falloff:">
+        <option value="smooth">Smooth</option>
+        <option value="linear">Linear</option>
+      </param>
+    </page>
+    <page name="output" gui-text="Output">
+      <param name="dpi" type="optiongroup" appearance="radio" gui-text="Raster quality (DPI):">
+        <option value="96">96 (draft)</option>
+        <option value="150">150</option>
+        <option value="192">192 (default)</option>
+        <option value="300">300 (fine)</option>
+      </param>
+      <param name="dither" type="float" min="0" max="3" gui-text="Dithering (anti-banding)">0.5</param>
+      <param name="lang" type="optiongroup" appearance="combo" gui-text="Language:">
+        <option value="auto">System default</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+      </param>
+    </page>
+    <page name="help" gui-text="Help">
+      <label>Renders the selection to a transparent PNG, applies a directional (motion) blur, then replaces the selection with the result. The original objects are deleted.</label>
+    </page>
+  </param>
+
+  <effect needs-live-preview="true">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Blurscape"/>
+    </effects-menu>
+    <menu-tip>Replace the selection with a directionally blurred raster image</menu-tip>
+  </effect>
+
+  <script>
+    <command location="inx">blurscape</command>
+  </script>
+</inkscape-extension>

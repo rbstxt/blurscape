@@ -558,9 +558,18 @@ impl Gpu {
                     }
                     _ => unreachable!(),
                 };
-                // Two smooth samples would both have zero weight.
-                let taps = samples.max(3) as i32;
                 let (iw, ih) = (img.w as f64, img.h as f64);
+                // Long streaks need more samples than asked for, or each one
+                // shows up as a separate edge. Two smooth samples would both
+                // have zero weight.
+                let far = |c: f64, len: f64| c.max(1.0 - c) * len;
+                let radius = far(center[0], iw).hypot(far(center[1], ih));
+                let streak = match *blur {
+                    Blur::Zoom { strength, .. } => radius * strength,
+                    Blur::Spin { angle, .. } => radius * angle.to_radians().abs(),
+                    _ => amount,
+                };
+                let taps = samples.max(streak.min(256.0) as u32).max(3) as i32;
                 let out = self.texture(w, h);
                 let params = Params {
                     org: [-(pad.l as f32), -(pad.t as f32)],

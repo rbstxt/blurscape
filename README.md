@@ -27,6 +27,8 @@ Restart Inkscape and open **Extensions → Blurscape**. Run the same line again 
 | Lens | disk diameter, edge softness |
 | Bokeh | aperture size, blades, highlight boost |
 
+Long streaks automatically use at least 256 samples; raise the setting for more.
+
 The dialogs are in English and Japanese. The original objects are deleted, so keep a copy if you want to edit them later.
 
 ## Development

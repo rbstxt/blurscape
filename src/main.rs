@@ -165,7 +165,7 @@ fn decode_png(data: &[u8]) -> Result<Image, png::DecodingError> {
     let mut buf = vec![0; reader.output_buffer_size().ok_or(png::DecodingError::LimitsExceeded)?];
     let info = reader.next_frame(&mut buf)?;
     if info.color_type == png::ColorType::GrayscaleAlpha {
-        buf = buf.chunks_exact(2).flat_map(|p| [p[0], p[0], p[0], p[1]]).collect();
+        buf = buf.as_chunks::<2>().0.iter().flat_map(|p| [p[0], p[0], p[0], p[1]]).collect();
     }
     Ok(Image { w: info.width, h: info.height, x: 0, y: 0, data: buf })
 }

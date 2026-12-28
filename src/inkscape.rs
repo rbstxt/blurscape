@@ -43,13 +43,12 @@ fn load(dir: &Path, count: usize) -> Option<Vec<Render>> {
     if v.len() != count * 4 {
         return None;
     }
-    v.chunks_exact(4)
+    v.as_chunks::<4>()
+        .0
+        .iter()
         .enumerate()
         .map(|(i, r)| {
-            Some(Render {
-                rect: r.try_into().ok()?,
-                png: std::fs::read(dir.join(format!("{i}.png"))).ok()?,
-            })
+            Some(Render { rect: *r, png: std::fs::read(dir.join(format!("{i}.png"))).ok()? })
         })
         .collect()
 }
@@ -61,7 +60,7 @@ fn prune(root: &Path) {
         .flatten()
         .filter_map(|e| Some((e.metadata().ok()?.modified().ok()?, e.path())))
         .collect();
-    dirs.sort_by(|a, b| b.0.cmp(&a.0));
+    dirs.sort_by_key(|d| std::cmp::Reverse(d.0));
     for (i, (time, path)) in dirs.into_iter().enumerate() {
         if i >= KEEP || time.elapsed().is_ok_and(|age| age > MAX_AGE) {
             let _ = std::fs::remove_dir_all(path);

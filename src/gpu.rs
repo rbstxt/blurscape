@@ -770,11 +770,11 @@ impl Gpu {
 /// Crop margins too faint to see so the placed image hugs the result.
 pub fn trim(img: Image) -> Image {
     let row = img.w as usize * 4;
-    let visible = |px: &[u8]| px[3] >= 3;
+    let visible = |px: &[u8; 4]| px[3] >= 3;
     let (mut x0, mut x1, mut y0, mut y1) = (usize::MAX, 0, usize::MAX, 0);
     for (y, line) in img.data.chunks_exact(row).enumerate() {
-        if let Some(first) = line.chunks_exact(4).position(visible) {
-            let last = line.chunks_exact(4).rposition(visible).unwrap();
+        if let Some(first) = line.as_chunks::<4>().0.iter().position(visible) {
+            let last = line.as_chunks::<4>().0.iter().rposition(visible).unwrap();
             x0 = x0.min(first);
             x1 = x1.max(last);
             y0 = y0.min(y);
@@ -837,7 +837,7 @@ mod tests {
     }
 
     fn alpha_sum(i: &Image) -> f64 {
-        i.data.chunks_exact(4).map(|p| p[3] as f64).sum()
+        i.data.as_chunks::<4>().0.iter().map(|p| p[3] as f64).sum()
     }
 
     /// Colour stays put (no dark fringe), nothing touches the canvas edge,
@@ -848,13 +848,13 @@ mod tests {
         let src = square(150, 90);
         for (name, blur) in all_modes() {
             let out = gpu.blur(&src, &blur, 0.0).unwrap();
-            for p in out.data.chunks_exact(4).filter(|p| p[3] > 25) {
+            for p in out.data.as_chunks::<4>().0.iter().filter(|p| p[3] > 25) {
                 for c in 0..3 {
                     assert!(p[c].abs_diff(PINK[c]) <= 3, "{name}: fringe {p:?}");
                 }
             }
             let (w, h) = (out.w as usize, out.h as usize);
-            for (i, p) in out.data.chunks_exact(4).enumerate() {
+            for (i, p) in out.data.as_chunks::<4>().0.iter().enumerate() {
                 let (x, y) = (i % w, i / w);
                 if x == 0 || y == 0 || x == w - 1 || y == h - 1 {
                     assert!(p[3] <= 1, "{name}: clipped at {x},{y}: {}", p[3]);
@@ -873,7 +873,7 @@ mod tests {
     fn fft_matches_direct_convolution() {
         let gpu = Gpu::new().unwrap();
         let mut src = square(40, 30);
-        for (i, p) in src.data.chunks_exact_mut(4).enumerate() {
+        for (i, p) in src.data.as_chunks_mut::<4>().0.iter_mut().enumerate() {
             p[3] = (i * 7919 % 256) as u8;
         }
         let blur = Blur::Bokeh { diameter: 15.0, blades: 3, highlights: 0.0 };
@@ -917,7 +917,7 @@ mod tests {
     fn stages_cover_the_whole_box() {
         for length in [1.0, 7.3, 16.0, 17.0, 151.2, 3780.0] {
             let stages = box_stages(length);
-            let reach: f64 = stages.iter().map(|&(n, s)| n as f64 * s).last().unwrap();
+            let reach: f64 = stages.iter().map(|&(n, s)| n as f64 * s).next_back().unwrap();
             assert!((reach - length).abs() < 1e-6);
             assert!(stages[0].1 <= 1.0 + 1e-9);
         }

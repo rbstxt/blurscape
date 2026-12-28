@@ -74,6 +74,28 @@ fn references<'a>(doc: &'a Document) -> HashSet<&'a str> {
     found
 }
 
+/// Effects a parent applies to its children as a whole. The result goes back
+/// under the same parent, so rendering with them would apply them twice.
+const GROUP_EFFECTS: [&str; 5] = ["opacity", "filter", "clip-path", "mask", "mix-blend-mode"];
+
+fn without_group_effects(node: Node, edits: &mut Vec<(Range<usize>, String)>) {
+    for a in node.attributes().filter(|a| a.namespace().is_none()) {
+        if GROUP_EFFECTS.contains(&a.name()) {
+            edits.push((a.range(), String::new()));
+        } else if a.name() == "style" {
+            let kept: Vec<&str> = a
+                .value()
+                .split(';')
+                .filter(|d| {
+                    let name = d.split(':').next().unwrap_or_default().trim();
+                    !GROUP_EFFECTS.contains(&name)
+                })
+                .collect();
+            edits.push((a.range(), format!("style=\"{}\"", escape(&kept.join(";")))));
+        }
+    }
+}
+
 /// The document handed to Inkscape for rendering: each group is wrapped so a
 /// single export captures it. Unrelated embedded images (typically earlier
 /// blur results) are dropped because decoding them only costs time.
@@ -92,6 +114,11 @@ pub fn render_document(text: &str, doc: &Document, groups: &[Group]) -> String {
     // Window geometry changes constantly and never affects the render.
     for n in doc.root_element().children().filter(|n| n.has_tag_name((SODIPODI, "namedview"))) {
         edits.push((n.range(), String::new()));
+    }
+    let parents: HashSet<Node> =
+        groups.iter().flat_map(|g| g.nodes[0].ancestors().skip(1)).collect();
+    for n in parents {
+        without_group_effects(n, &mut edits);
     }
     for g in groups {
         let (top, rest) = g.nodes.split_last().unwrap();
@@ -314,6 +341,15 @@ mod tests {
         assert!(out.contains(
             r#"<rect id="b"/><g xmlns="http://www.w3.org/2000/svg" id="blurscape-export-0"><rect id="a"/><circle id="c">"#
         ));
+    }
+
+    #[test]
+    fn parent_effects_are_not_rendered_twice() {
+        let text = r#"<svg xmlns="http://www.w3.org/2000/svg"><g opacity="0.5" style="fill:red;opacity:.5;filter:url(#f)"><rect id="a" opacity="0.3"/></g></svg>"#;
+        let doc = parse(text).unwrap();
+        let out = render_document(text, &doc, &groups(&doc, &ids(&["a"])));
+        assert!(out.contains(r#"<g  style="fill:red">"#), "{out}");
+        assert!(out.contains(r#"<rect id="a" opacity="0.3"/>"#));
     }
 
     #[test]
